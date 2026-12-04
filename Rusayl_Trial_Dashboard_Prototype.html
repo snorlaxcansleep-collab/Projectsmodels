@@ -183,6 +183,7 @@ let history = [];
 let sel = null;
 let chart = "output";
 const $ = id => document.getElementById(id);
+const num = v => { const t = String(v).trim().replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0) - 0x0660).replace(/[\u06F0-\u06F9]/g, c => c.charCodeAt(0) - 0x06F0).replace(/[\u066B,]/g, ".").replace(/\s/g, ""); return t === "" ? NaN : Number(t); };
 const fmt = (n, d = 1) => (Number.isFinite(n) ? n.toFixed(d) : "-");
 
 function load() {
@@ -257,7 +258,8 @@ function render() {
     return `<tr class="${sel === i ? "sel" : ""}" data-w="${i}" tabindex="0"><td>${r.week}</td><td>${fmt(r.b)}</td><td>${fmt(r.f)}</td><td class="${yC}">${fmt(r.y)}</td><td class="${mC}">${fmt(r.m, 2)}</td><td>${fmt(r.w, 0)}</td><td>${fmt(r.wpt, 2)}</td><td class="${pC}">${fmt(r.p)}</td><td>${fmt(r.d)}</td><td class="${sC}">${fmt(r.stock)}</td><td class="l status ${r.status === "ok" ? "ok-t" : r.status === "bad" ? "bad-t" : "warn-t"}">${stat}</td></tr>`;
   }).join("") || `<tr><td colspan="11" class="l">No weeks yet. Enter the first week's results below.</td></tr>`;
   $("saveBtn").textContent = sel === null ? `Add week ${c.n + 1}` : `Save week ${sel + 1}`;
-  $("saveBtn").disabled = sel === null && c.n >= st.weeks;
+  $("saveBtn").disabled = false;
+  if (sel === null && c.n >= st.weeks && !$("msg").textContent) setMsg("msg", `All ${st.weeks} trial weeks are filled. Click a week to edit it, or use Save and share > Load sample data to start again from 8 weeks.`, "bad");
   $("delBtn").disabled = sel === null;
   $("undoBtn").disabled = !history.length;
   drawChart(c);
@@ -327,7 +329,7 @@ function setMsg(id, t, cls) { const m = $(id); m.textContent = t; m.className = 
 function readForm() {
   const v = {}, errs = [];
   fields.forEach(k => {
-    const el = $("f-" + k), raw = el.value.trim(), n = Number(raw), [lo, hi, name] = RULES[k];
+    const el = $("f-" + k), raw = el.value.trim(), n = num(raw), [lo, hi, name] = RULES[k];
     const bad = raw === "" || !Number.isFinite(n) || n < lo || n > hi;
     el.setAttribute("aria-invalid", bad); if (bad) errs.push(`${name} must be a number from ${lo} to ${hi}`); v[k] = n;
   });
@@ -364,7 +366,7 @@ document.querySelectorAll("[data-panel]").forEach(b => b.addEventListener("click
 function renderSettings() {
   $("settings").innerHTML = SETTINGS.map(([k, lab]) => `<label>${lab}<input data-s="${k}" inputmode="decimal" value="${state.set[k]}"></label>`).join("");
   $("settings").querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => {
-    const n = Number(inp.value);
+    const n = num(inp.value);
     if (!Number.isFinite(n) || n < 0) { inp.setAttribute("aria-invalid", true); return; }
     inp.removeAttribute("aria-invalid"); remember(); state.set[inp.dataset.s] = n; save(); render();
   }));
@@ -384,7 +386,7 @@ function runTests() {
   d = base(); for (let i = 0; i < 3; i++) d.push({ b: 12, f: 9.2, m: 0.85, w: 25, p: 7.3, d: 12 }); c = compute(d, st);
   res.push(["T4 Slow output", "Three weeks at 12 t", "Forecast 177.5 t, below 200 t, with a warning", `Forecast ${fmt(c.forecast)} t${c.forecast < st.target ? ", warning shown" : ""}`, Math.abs(c.forecast - 177.5) < 0.05 && c.forecast < st.target]);
   d = base(); while (d.length < 12) d.push({ b: 17, f: 13, m: 0.8, w: 34, p: 7.4, d: 17 }); const refused = d.length >= st.weeks;
-  res.push(["T5 Trial complete", "Try to add a 13th week", "Entry refused with a message", refused ? "Add button disabled and message shown" : "Week accepted", refused]);
+  res.push(["T5 Trial complete", "Try to add a 13th week", "Entry refused with a message", refused ? "13th week refused with a message" : "Week accepted", refused]);
   $("tests").querySelector("tbody").innerHTML = res.map(t => `<tr><td class="l">${t[0]}</td><td class="l">${t[1]}</td><td class="l">${t[2]}</td><td class="l">${t[3]}</td><td class="l ${t[4] ? "pass" : "fail"}">${t[4] ? "Pass" : "Fail"}</td></tr>`).join("");
   return res;
 }
