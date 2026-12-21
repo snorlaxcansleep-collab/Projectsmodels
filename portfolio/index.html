@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Al Araimi, logistics and supply chain</title>
+<meta name="claude:search" content="A personal portfolio for a logistics and supply chain management student in Muscat, Oman. It opens on a survey-style route map that plots his internships as stops on a magenta route, then lists his experience with key results, a research project on smart waste collection and export, education, skills and contact details. It reads like a CV website or online résumé.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Noto+Kufi+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --sea:light-dark(#bfe3ee,#0d1c24);
+ --land:light-dark(#fbfbf2,#132a33);
+ --paper:light-dark(#fbfbf2,#0f222a);
+ --contour:light-dark(#a8551b,#d08a52);
+ --ink:light-dark(#13242e,#e6eff1);
+ --soft:light-dark(#4a5c66,#a9bcc3);
+ --route:light-dark(#d6127e,#ff5cae);
+ --line:light-dark(#d9d6c4,#24414c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.01em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:66ch}
+:focus-visible{outline:3px solid var(--route);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+header b{font-weight:800;margin-inline-end:auto}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:6px;font-weight:600;font-size:15px}
+nav a:hover{background:var(--sea)}
+
+/* hero map */
+#hero{position:relative;background:var(--sea);min-height:min(88vh,760px);display:grid}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block}
+#map text{font-family:Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:5px;stroke-linejoin:round}
+#map .sea-t{fill:var(--contour);stroke:var(--sea);font-style:italic;letter-spacing:.3em}
+.legend{position:relative;z-index:1;align-self:end;margin:clamp(16px,4vw,48px);max-width:440px;background:var(--land);border:2px solid var(--ink);padding:28px 28px 24px;box-shadow:8px 8px 0 var(--ink)}
+.legend h1{font-size:clamp(36px,5vw,52px)}
+.legend .ar{font-family:"Noto Kufi Arabic",sans-serif;font-size:20px;color:var(--soft);margin:8px 0 14px;direction:rtl;text-align:start}
+.legend p{font-size:16px}
+.key{list-style:none;padding:14px 0 0;margin:14px 0 0;border-top:1px solid var(--line);display:grid;gap:6px;font-size:14px;color:var(--soft)}
+.key li{display:flex;align-items:center;gap:10px}
+.key i{flex:none;width:28px;height:0;border-top:3px solid var(--route)}
+.key i.spur{border-top-style:dashed}
+.key i.dot{width:14px;height:14px;border:3px solid var(--route);border-radius:50%;background:var(--land);margin-inline:7px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font:600 16px Overpass,sans-serif;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--land);cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink)}
+@media(max-width:760px){
+ #hero{display:block;min-height:0}
+ #map{position:relative;height:500px}
+ .legend{margin:0;max-width:none;border-width:2px 0 0;box-shadow:none}
+}
+
+/* sections */
+section{padding:clamp(56px,8vw,96px) 0}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:start}
+.intro p{color:var(--soft)}
+@media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}}
+
+.legs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.legs li{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1.4fr) minmax(0,1fr);gap:20px 32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.legs time{font-weight:600;color:var(--soft);font-size:15px}
+.legs .co{color:var(--soft);margin:4px 0 12px;font-size:16px}
+.legs ul{margin:0;padding-inline-start:1.1em}
+.legs ul li{display:list-item;border:0;padding:0 0 6px}
+.figs{display:grid;gap:14px;align-content:start}
+.fig b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;line-height:1;color:var(--route)}
+.fig span{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.legs li{grid-template-columns:minmax(0,1fr);gap:8px}.figs{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:8px}}
+
+#research{background:var(--sea)}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.res .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.res .meta span{background:var(--land);border:1px solid var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{counter-increment:s;position:relative;padding:0 0 28px 64px}
+.flow li::before{content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;border:3px solid var(--route);background:var(--land);display:grid;place-items:center;font-weight:800}
+.flow li::after{content:"";position:absolute;left:20px;top:46px;bottom:2px;border-left:3px dashed var(--route)}
+.flow li:last-child::after{display:none}
+.flow li:last-child::before{background:var(--route);color:var(--land)}
+.flow b{display:block;font-size:19px;padding-top:8px}
+.flow span{color:var(--soft);font-size:16px}
+@media(max-width:860px){.res{grid-template-columns:minmax(0,1fr)}}
+
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:40px}
+.cols h3{padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{padding:8px 0;border-bottom:1px solid var(--line)}
+.cols li small{display:block;color:var(--soft);font-size:14px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+.edu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;border-top:2px solid var(--ink);padding-top:28px;margin-top:40px}
+.edu p{color:var(--soft);margin:6px 0 0}
+.edu .yr{font-size:clamp(34px,4vw,46px);font-weight:800;color:var(--route);line-height:1}
+@media(max-width:600px){.edu{grid-template-columns:minmax(0,1fr)}}
+
+#contact{background:var(--ink);color:var(--land)}
+#contact h2{color:var(--land)}
+#contact p{color:light-dark(#c6d3d8,#39525c)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px;margin-top:36px;background:light-dark(#2c4450,#c7d2d6);border:2px solid light-dark(#2c4450,#c7d2d6)}
+.cards div{background:var(--ink);padding:22px}
+.cards small{display:block;font-size:14px;color:light-dark(#9fb2ba,#4a5c66);margin-bottom:4px}
+.cards a,.cards span{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+#contact .btn{background:var(--land);color:var(--ink);border-color:var(--land);margin-top:14px}
+#copied{margin-inline-start:12px;font-size:15px}
+footer{background:var(--ink);color:light-dark(#9fb2ba,#4a5c66);font-size:14px;padding:0 0 32px}
+footer .wrap{border-top:1px solid light-dark(#2c4450,#c7d2d6);padding-top:20px}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <b>Mohammed Al Araimi</b>
+ <nav aria-label="Sections"><a href="#experience">Experience</a><a href="#research">Research</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+<div id="hero">
+ <svg id="map" role="img" aria-label="Route map of Mohammed's path from UTAS in 2022 through internships at Re-Solution, National Bank of Oman and Prolog, to LogistEx 2026 and a next role"></svg>
+ <div class="legend">
+  <h1>Mohammed Al Araimi</h1>
+  <div class="ar" lang="ar">محمد العريمي</div>
+  <p>Logistics and supply chain management at UTAS, Muscat. Three internships in vendor management, transport routing and facility layout, plus a funded research project I lead. I'm looking for an entry-level role in supply chain, logistics or operations.</p>
+  <div class="btns"><a class="btn" href="#contact">Get in touch</a><a class="btn alt" href="#experience">See my experience</a></div>
+  <ul class="key" aria-label="Map key">
+   <li><i></i>Internships and research, in order</li>
+   <li><i class="spur"></i>Part-time work alongside study</li>
+   <li><i class="dot"></i>Next stop: your team</li>
+  </ul>
+ </div>
+</div>
+
+<section id="experience"><div class="wrap">
+ <div class="intro" style="margin-bottom:40px">
+  <h2>Experience and internships</h2>
+  <p>Hands-on work across a logistics provider, a bank and a recycling company. Each placement gave me a real problem to work on: vendor data, routes, layouts and customer records.</p>
+ </div>
+ <ol class="legs" id="legs"></ol>
+</div></section>
+
+<section id="research"><div class="wrap res">
+ <div>
+  <h2>Smart waste collection and export</h2>
+  <div class="meta"><span>Principal investigator</span><span>MoHERI-funded</span><span>Presented at LogistEx 2026</span></div>
+  <p>Turning Oman's waste into valuable exports by 2040. The project proposes using smart collection and logistics to turn household waste into high-value export material, so a cost the country carries today becomes a supply chain that earns.</p>
+  <p>I lead the project and presented it for UTAS at LogistEx 2026.</p>
+ </div>
+ <ol class="flow" aria-label="How the proposed supply chain works">
+  <li><b>Household waste</b><span>Generated across Oman's homes, mostly collected as mixed waste today.</span></li>
+  <li><b>Smart collection</b><span>Collection planned and routed with data rather than fixed rounds.</span></li>
+  <li><b>Sorting and recovery</b><span>Material recovery facilities separate what has value.</span></li>
+  <li><b>High-value exports by 2040</b><span>Recovered material shipped as a product, not dumped as a cost.</span></li>
+ </ol>
+</div></section>
+
+<section id="skills"><div class="wrap">
+ <h2>Skills and education</h2>
+ <div class="cols">
+  <div><h3>Technical</h3><ul>
+   <li>Microsoft Excel<small>Linear programming models</small></li>
+   <li>PowerPoint<small>High-end motion graphics</small></li>
+   <li>Canva<small>Advanced layering and asset work</small></li>
+   <li>AI prompting</li></ul></div>
+  <div><h3>Working with people</h3><ul>
+   <li>Team leadership</li><li>Cross-functional collaboration</li><li>Problem-solving</li><li>Communication</li></ul></div>
+  <div><h3>Languages</h3><ul>
+   <li>Arabic<small>Native</small></li><li>English<small>Fluent</small></li></ul></div>
+ </div>
+ <div class="edu">
+  <div><h3>BSc Logistics and Supply Chain Management</h3>
+   <p>University of Technology and Applied Sciences (UTAS), Muscat. Academic Excellence List, autumn and spring semesters 2025/2026.</p></div>
+  <div class="yr">2022–2027</div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2>Let's talk about your next shipment</h2>
+ <p style="margin-top:16px">I'm open to entry-level roles in supply chain, logistics and operations in Oman. Email is the quickest way to reach me.</p>
+ <div class="cards">
+  <div><small>Email</small><a href="mailto:Mohammed.m.alaraimi@gmail.com">Mohammed.m.alaraimi@gmail.com</a></div>
+  <div><small>Phone</small><a href="tel:+96877292212">+968 7729 2212</a></div>
+  <div><small>LinkedIn</small><a href="https://www.linkedin.com/in/mohammed-al-araimi-b9a503307">mohammed-al-araimi</a></div>
+  <div><small>Based in</small><span>Al Amerat, Muscat</span></div>
+ </div>
+ <button class="btn" id="copy" type="button">Copy email address</button><span id="copied" role="status"></span>
+</div></section>
+</main>
+<footer><div class="wrap">Mohammed Al Araimi, Muscat, Oman</div></footer>
+
+<script>
+{
+const legs=[
+ {d:'Apr – May 2026',r:'Operations Intern',c:'Prolog Supply Chain Solutions',p:['Managed a database of 150+ vendors across two major projects.','Optimised transport routes and schedules, reducing costs and improving delivery times.'],f:[['150+','vendors managed across two projects']]},
+ {d:'Jan – Feb 2026',r:'Muzn Back Office Trainee',c:'National Bank of Oman (NBO)',p:['Validated 200+ customer profiles through KYC systems with 100% data accuracy.','Co-developed a Waqf-integrated insurance concept combining Islamic giving with financial security.'],f:[['200+','customer profiles validated'],['100%','data accuracy']]},
+ {d:'Jul – Aug 2025',r:'Supply Chain and Marketing Trainee',c:'Re-Solution',p:['Planned layouts for 2 Material Recovery Facilities to improve workflow and throughput.','Helped reroute transport networks, cutting logistics costs by 20%.'],f:[['20%','lower logistics costs'],['2','recovery facility layouts']]},
+ {d:'2025 – now',r:'Event Operations Support, part-time',c:'Platinumlist',p:['Resolved live scanning issues at high-volume events, including Bassem Youssef, Miami Band and Abdul Majeed Abdullah, with zero gate disruption.'],f:[['0','gate disruptions at live events']]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.getElementById('legs').innerHTML=legs.map(l=>`<li><time>${esc(l.d)}</time><div><h3>${esc(l.r)}</h3><div class="co">${esc(l.c)}</div><ul>${l.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="figs">${l.f.map(([n,t])=>`<div class="fig"><b>${n}</b><span>${esc(t)}</span></div>`).join('')}</div></li>`).join('');
+
+/* route map: positions are fractions of the map, wide and narrow layouts */
+const stops=[
+ {n:'UTAS',d:'Started BSc, 2022',w:[.47,.80],m:[.20,.92]},
+ {n:'Re-Solution',d:'Jul 2025',w:[.58,.58],m:[.70,.76]},
+ {n:'NBO',d:'Jan 2026',w:[.70,.70],m:[.30,.56]},
+ {n:'Prolog',d:'Apr 2026',w:[.78,.42],m:[.72,.42]},
+ {n:'LogistEx',d:'Research shown, 2026',w:[.66,.26],m:[.32,.30]},
+ {n:'Your team',d:'Next stop',w:[.88,.14],m:[.72,.17],next:1}
+];
+const spur={n:'Platinumlist',d:'Part-time, 2025 – now',w:[.46,.40],m:[.10,.64]};
+const landW=[[.36,.98],[.37,.70],[.44,.50],[.40,.30],[.50,.12],[.62,.04],[.80,.02],[1.02,.0],[1.02,1.02]];
+const landM=[[-.02,1.02],[-.02,.30],[.10,.16],[.30,.06],[.55,.03],[.85,0],[1.02,-.02],[1.02,1.02]];
+const svg=document.getElementById('map'),NS='http://www.w3.org/2000/svg';
+const smooth=(p,closed)=>{let s=`M${p[0]}`;const n=p.length;for(let i=0;i<n-(closed?0:1);i++){const a=closed?p[(i-1+n)%n]:p[Math.max(i-1,0)],b=p[i],c=p[(i+1)%n],d=closed?p[(i+2)%n]:p[Math.min(i+2,n-1)];const c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6],c2=[c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6];s+=`C${c1} ${c2} ${c}`}return s+(closed?'Z':'')};
+let drawn=false;
+const draw=()=>{
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const narrow=W<760,k=narrow?'m':'w';
+ const P=([x,y])=>[+(x*W).toFixed(1),+(y*H).toFixed(1)];
+ const land=(narrow?landM:landW).map(P);
+ const cx=narrow?W*.5:W*.74,cy=narrow?H*.55:H*.5;
+ const ring=s=>land.map(([x,y],i)=>[+(cx+(x-cx)*s+Math.sin(i*2.1+s*9)*14).toFixed(1),+(cy+(y-cy)*s+Math.cos(i*1.7+s*7)*12).toFixed(1)]);
+ let g=`<path d="${smooth(land,true)}" fill="var(--land)" stroke="var(--contour)" stroke-width="2"/>`;
+ [.82,.64,.46,.28].forEach((s,i)=>g+=`<path d="${smooth(ring(s),true)}" fill="none" stroke="var(--contour)" stroke-opacity="${.22+i*.08}" stroke-width="1.2"/>`);
+ g+=`<text class="sea-t" x="${narrow?W*.06:W*.06}" y="${narrow?H*.06:H*.12}" font-size="14" text-anchor="start" style="display:${narrow?'none':'block'}">GULF OF OMAN</text>`;
+ const pts=stops.map(s=>P(s[k])),sp=P(spur[k]);
+ const route=smooth(pts,false);
+ g+=`<path d="M${pts[1]} Q${(pts[1][0]+sp[0])/2},${sp[1]+40} ${sp}" fill="none" stroke="var(--route)" stroke-width="3" stroke-dasharray="7 7"/>`;
+ g+=`<path id="rt" d="${route}" fill="none" stroke="var(--route)" stroke-width="5" stroke-linecap="round"/>`;
+ const fs=narrow?14:16;
+ const label=(s,[x,y],last)=>{
+  const right=x<W*(narrow?.5:.86);const lo=narrow&&s===spur;const dx=lo?-6:last?14:right?16:-16,a=lo?'start':last||!right?'end':'start',oy=last?-40:lo?30:0;y+=oy;
+  return `<g class="stop"><circle cx="${x}" cy="${y-oy}" r="${last?11:8}" fill="${last?'var(--route)':'var(--land)'}" stroke="var(--route)" stroke-width="4"/>
+  <text x="${x+dx}" y="${y-2}" font-size="${fs+2}" font-weight="800" text-anchor="${a}">${s.n}</text>
+  <text x="${x+dx}" y="${y+fs+2}" font-size="${fs-2}" text-anchor="${a}">${s.d}</text></g>`};
+ g+=label(spur,sp,0);
+ stops.forEach((s,i)=>g+=label(s,pts[i],s.next));
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=g;
+ const rt=svg.querySelector('#rt');
+ if(!drawn&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&rt.getTotalLength){
+  const L=rt.getTotalLength();rt.style.strokeDasharray=L;rt.style.strokeDashoffset=L;
+  rt.getBoundingClientRect();rt.style.transition='stroke-dashoffset 2.4s cubic-bezier(.4,0,.2,1)';rt.style.strokeDashoffset=0;
+  rt.addEventListener('transitionend',()=>{rt.style.strokeDasharray='';rt.style.transition=''},{once:true});
+ }
+ drawn=true;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+const out=document.getElementById('copied');
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText('Mohammed.m.alaraimi@gmail.com');out.textContent='Email address copied'}
+ catch(e){out.textContent='Copy is blocked here. The address is Mohammed.m.alaraimi@gmail.com'}
+});
+}
+</script>
+</body>
+</html>
